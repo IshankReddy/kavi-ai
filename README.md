@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kavi AI - Modern AI SaaS
 
-## Getting Started
+A premium AI SaaS web app built with Next.js 14, Supabase, and OpenAI. Inspired by `okara.ai`.
 
-First, run the development server:
+## Features
+- **Modern UI**: Dark-mode first, glassmorphic design with Framer Motion.
+- **AI Chat**: Streaming responses with persistence in Supabase.
+- **Multiple Tools**: Specialized agents for content, code, marketing, etc.
+- **Secure Auth**: Supabase Auth with Google OAuth support.
+- **Dashboard**: Minimal overview, usage stats, and recent activity.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Tech Stack
+- **Frontend**: Next.js 14 (App Router), TypeScript, Tailwind CSS, shadcn/ui.
+- **Backend**: Supabase (PostgreSQL, Auth, Realtime).
+- **AI**: Google Gemini AI (Gemini 1.5 Pro).
+- **Payments**: Stripe (Ready for integration).
+
+## Setup Instructions
+
+### 1. Database Setup
+1. Create a new project in [Supabase](https://supabase.com).
+2. Go to the **SQL Editor**.
+3. Copy the contents of `supabase_schema.sql` and run it. This will create all necessary tables and RLS policies.
+
+### 2. Environment Variables
+Create a `.env.local` file in the root directory and add the following:
+```env
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+
+# OpenAI
+OPENAI_API_KEY=your_openai_api_key
+
+# Stripe (Optional)
+STRIPE_SECRET_KEY=your_stripe_secret_key
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Install Dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Run Locally
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 5. Deployment
+1. Push your code to a GitHub repository.
+2. Connect the repository to [Vercel](https://vercel.com).
+3. Add the environment variables in the Vercel dashboard.
+4. Deploy!
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+- `src/app`: Next.js pages and API routes.
+- `src/components`: Reusable UI components (shadcn/ui + custom).
+- `src/lib`: Shared utilities and clients (Supabase, Stripe).
+- `src/hooks`: Custom React hooks.
+```
